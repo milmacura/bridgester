@@ -1,0 +1,26 @@
+/* Template overview page (bridgester.org/{cs,en}/template/) */
+html{scroll-behavior:smooth}
+body{margin:0}
+.pg-main{max-width:980px}
+.pg-head{gap:12px}
+.pg-brand{display:flex;align-items:baseline;gap:.6em;min-width:0}
+.pg-brand a{color:var(--mlt-ink);text-decoration:none;font-weight:700;font-size:1.1rem;letter-spacing:.02em}
+.pg-brand a i{font-style:normal;color:var(--mlt-accent)}
+.pg-brand span{white-space:nowrap}
+.pg-nav{display:flex;gap:1.1rem;align-items:center;font-size:.9rem;font-weight:600;white-space:nowrap}
+.pg-nav a{color:var(--mlt-ink);text-decoration:none}.pg-nav a:hover{color:var(--mlt-accent)}
+.pg-nav .pg-lang{padding:.25em .7em;border:1px solid var(--mlt-line);border-radius:var(--mlt-r-s);background:var(--mlt-bg)}
+@media (max-width:760px){.pg-nav .pg-sec-l{display:none}.pg-brand span{display:none}}
+section[id]{scroll-margin-top:84px}
+.tp-sec{margin-top:3rem;padding-top:.2rem;border-top:2px solid var(--mlt-line)}
+.tp-sec>.mlt-h2{margin-top:1rem;font-size:1.5rem}
+.tp-lead{color:var(--mlt-ink-soft);margin:0 0 1rem;max-width:70ch}
+.tp-demo{margin:.5rem 0 1.4rem}
+.tp-grid{display:grid;gap:1rem 1.4rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+.milanbridge-lesson-template code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;padding:.1em .4em;border-radius:var(--mlt-r-s);background:var(--mlt-surface-2);color:var(--mlt-ink)}
+.tp-sw{display:inline-block;width:.95em;height:.95em;border-radius:3px;vertical-align:-.12em;margin-right:.45em;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.tp-spec{display:flex;gap:.8rem 1.2rem;flex-wrap:wrap;align-items:center}
+.tp-box{display:inline-block;background:var(--mlt-accent);border-radius:var(--mlt-r-m);}
+.tp-foot{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--mlt-line);color:var(--mlt-ink-soft);font-size:.85rem}
+.pg-main h1.mlt-h1{margin-top:.6rem}
+.tp-h-sample{margin:.2rem 0 .8rem}
