@@ -298,3 +298,13 @@ body{margin:0;font-family:"mlt-text","Open Sans",Arial,sans-serif;background:#ff
 .dl-au .mlt-table thead th .au-vs{color:#fff}
 [data-mlt-vul=hide] .dl-au .mlt-table thead th{color:var(--mlt-ink)}
 [data-mlt-vul=hide] .dl-au .mlt-table thead th .au-vs{color:inherit}
+
+/* v1.2: cards of the suits stand under each other (fixed columns) when no suit has more than 5 cards;
+   a suit with 6 or more cards tightens only its own gaps, the short suits keep their layout */
+.hd1 .hd-cs{display:inline-flex;align-items:center;letter-spacing:0;word-spacing:0}
+.hd1 .hd-k{display:inline-block;width:1.15em;text-align:center;white-space:nowrap}
+.hd1 .hd-k.is-10,.hd3 .hd-c.is-10{letter-spacing:-.07em}
+.hd1 .hd-row--long .hd-k{width:auto;margin-inline:.14em}
+.hd3 .hd-c{width:1.55em;min-width:0;padding:0;flex:none}
+.hd3 .hd-row--long{gap:.12em}
+.hd3 .hd-row--long .hd-c{width:1.3em}

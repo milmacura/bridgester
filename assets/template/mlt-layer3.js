@@ -29,8 +29,9 @@ function render(el){
  var d=parse(el.getAttribute('data-hand')),v=el.getAttribute('data-force-v')||st.v,o='';if(v==='5'&&el.closest('.mlt-deal'))v='4';if(el.hasAttribute('data-vlimit')&&v>'2')v='1';el.setAttribute('data-v',v);
  if(v==='1'||v==='2'){
   SU.forEach(function(k){var cs=d[k];
-   var c=v==='1'?(cs.length?'<span class="hd-cs">'+cs.join(' ')+'</span>':'<span class="hd-void">–</span>'):(cs.length?cs.map(function(x){return '<span class="hd-c">'+x+'</span>'}).join(''):'<span class="hd-void">–</span>');
-   o+='<div class="hd-row hd-row--'+k+'"><span class="hd-sym hd-sym--'+k+'">'+sy(k)+'</span>'+c+'</div>'});
+   var lg=cs.length>5?' hd-row--long':'',w10=function(x){return x==='10'?' is-10':''};
+   var c=v==='1'?(cs.length?'<span class="hd-cs">'+cs.map(function(x){return '<span class="hd-k'+w10(x)+'">'+x+'</span>'}).join('')+'</span>':'<span class="hd-void">–</span>'):(cs.length?cs.map(function(x){return '<span class="hd-c'+w10(x)+'">'+x+'</span>'}).join(''):'<span class="hd-void">–</span>');
+   o+='<div class="hd-row hd-row--'+k+lg+'"><span class="hd-sym hd-sym--'+k+'">'+sy(k)+'</span>'+c+'</div>'});
   o='<div class="hd '+(v==='1'?'hd1':'hd3')+'">'+o+'</div>'}
  else if(v==='3'){st.order.split('').forEach(function(k){o+='<span class="hs-g">'+(d[k].length?d[k].map(function(x){return '<span class="mlt-card mlt-card--'+k+' mlt-cardbox"><span class="mlt-cv">'+x+'</span><span class="mlt-cs">'+sy(k)+'</span></span>'}).join(''):'<span class="hs-void">–</span>')+'</span>'});o='<div class="hs">'+o+'</div>'}
  else{var ord=voidOrder(st.order,d),cs=[];ord.split('').forEach(function(k){d[k].forEach(function(x){cs.push([k,x])})});

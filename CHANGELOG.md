@@ -5,6 +5,8 @@
 - Tabulky: šířka sloupců podle textu, tabulka se nikdy nenatahuje na celou šířku, je responzivní a na střed.
 - Vodorovné karty (vzhled 3): vždy v jednom řádku (i velikost L). Na stránce šablony je všech pět vzhledů pod sebou na středu.
 - Diagram čtyř rukou: popis hlášek je vedle licitace, horní hrany jsou zarovnané, hlášky leží pod sebou; na úzké obrazovce je popis pod licitací.
+- Řádky barev a svislé karty: karty stojí pod sebou ve sloupcích (pevná šířka políčka i pro desítku). Barva s 6 a více kartami zúží jen své mezery, krátké barvy zůstanou beze změny.
+- Soubory stylů a skriptu mají v adrese číslo verze (?v=2.2), takže se po každém vydání načtou znovu.
 - Hlavička licitace je neutrální: místo bez zóny má zelené písmeno, místo v zóně bílé písmeno v červeném rámečku.
 
 ## 30. 11. 2026 – vrstvy 1–2 v2.1, vrstva 3 v1.1
