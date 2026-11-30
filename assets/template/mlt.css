@@ -171,7 +171,9 @@
 
 /* milanbridge lesson template (mlt) v1.0, vrstva 1 (barvy, symboly, hlášky, karty, bidding box)
    ===== Nastavení vzhledu (atributy na obalu .milanbridge-lesson-template) =====
-   Výchozí: výplň světlým odstínem barvy s tmavším ohraničením (hlášky v boxech, hlášky a karty v textu).
+   Výchozí (v2.1): hlášky a karty v textu mají světlé neutrální podbarvení s barevným symbolem; hlášky v bidding boxech mají výplň světlým odstínem barvy.
+   data-mlt-bid="light" | "tint"                 hlášky v textu: světlé neutrální podbarvení (výchozí) / podbarvení odstínem barvy
+   data-mlt-card="light" | "tint" | "dark"       karty v textu i v diagramech: světlá karta (výchozí) / odstín barvy / tmavá plná barva
    data-mlt-box="light" | "dark"                 bidding box a kompaktní box: jednotné světlé podbarvení s barevnými symboly / tmavé barevné podbarvení s bílým textem
    data-mlt-text="simple" | "mono" | "dark"      hlášky a karty v textu: bez podbarvení s barevným písmem / vše v černé / tmavé podbarvení s bílým textem
    Na tmavé stránce má tmavé podbarvení vždy tenký bílý okraj. */
@@ -182,12 +184,12 @@
 
 /* Výchozí styl: světlý odstín barvy + tmavší ohraničení (světlá stránka); tmavý odstín + světlý text (tmavá stránka) */
 .milanbridge-lesson-template .mlt-bid:is(.mlt-bid--s,.mlt-bid--h,.mlt-bid--d,.mlt-bid--c,.mlt-bid--n):not(.mlt-bid--plain):not(.mlt-bid--off),
-.milanbridge-lesson-template .mlt-bid--plain:is(.mlt-bid--s,.mlt-bid--h,.mlt-bid--d,.mlt-bid--c,.mlt-bid--n):not(.mlt-bid--off),
-.milanbridge-lesson-template .mlt-cardbox { background: color-mix(in srgb, var(--bc) var(--tp, 12%), #fff); color: var(--bt, var(--bc)); box-shadow: inset 0 0 0 var(--bw) color-mix(in srgb, var(--bc) 62%, #000); }
+.milanbridge-lesson-template[data-mlt-bid="tint"] .mlt-bid--plain:is(.mlt-bid--s,.mlt-bid--h,.mlt-bid--d,.mlt-bid--c,.mlt-bid--n):not(.mlt-bid--off),
+.milanbridge-lesson-template[data-mlt-card="tint"] .mlt-cardbox { background: color-mix(in srgb, var(--bc) var(--tp, 12%), #fff); color: var(--bt, var(--bc)); box-shadow: inset 0 0 0 var(--bw) color-mix(in srgb, var(--bc) 62%, #000); }
 .milanbridge-lesson-template[data-mlt-theme="dark"]:not([data-mlt-box]) .mlt-bid:is(.mlt-bid--s,.mlt-bid--h,.mlt-bid--d,.mlt-bid--c,.mlt-bid--n):not(.mlt-bid--plain):not(.mlt-bid--off),
-.milanbridge-lesson-template[data-mlt-theme="dark"]:not([data-mlt-text]) .mlt-bid--plain:is(.mlt-bid--s,.mlt-bid--h,.mlt-bid--d,.mlt-bid--c,.mlt-bid--n):not(.mlt-bid--off) { background: color-mix(in srgb, var(--bl) 20%, var(--mlt-bg)); color: var(--bl); box-shadow: inset 0 0 0 var(--bw) color-mix(in srgb, var(--bl) 55%, var(--mlt-bg)); }
-.milanbridge-lesson-template[data-mlt-theme="dark"]:not([data-mlt-text]) .mlt-cardbox { background: color-mix(in srgb, var(--btx) 20%, var(--mlt-bg)); color: var(--btx); box-shadow: inset 0 0 0 var(--bw) var(--btx); }
-.milanbridge-lesson-template .mlt-cardbox { background: color-mix(in srgb, var(--btx) 12%, #fff); color: var(--btx); box-shadow: inset 0 0 0 var(--bw) var(--btx); }
+.milanbridge-lesson-template[data-mlt-theme="dark"][data-mlt-bid="tint"]:not([data-mlt-text]) .mlt-bid--plain:is(.mlt-bid--s,.mlt-bid--h,.mlt-bid--d,.mlt-bid--c,.mlt-bid--n):not(.mlt-bid--off) { background: color-mix(in srgb, var(--bl) 20%, var(--mlt-bg)); color: var(--bl); box-shadow: inset 0 0 0 var(--bw) color-mix(in srgb, var(--bl) 55%, var(--mlt-bg)); }
+.milanbridge-lesson-template[data-mlt-theme="dark"][data-mlt-card="tint"]:not([data-mlt-text]) .mlt-cardbox { background: color-mix(in srgb, var(--btx) 20%, var(--mlt-bg)); color: var(--btx); box-shadow: inset 0 0 0 var(--bw) var(--btx); }
+.milanbridge-lesson-template[data-mlt-card="tint"] .mlt-cardbox { background: color-mix(in srgb, var(--btx) 12%, #fff); color: var(--btx); box-shadow: inset 0 0 0 var(--bw) var(--btx); }
 
 /* Bidding box: světlá varianta = jednotné světlé podbarvení, symboly barevné */
 .milanbridge-lesson-template[data-mlt-box="light"] .mlt-bid:is(.mlt-bid--s,.mlt-bid--h,.mlt-bid--d,.mlt-bid--c,.mlt-bid--n):not(.mlt-bid--plain):not(.mlt-bid--off) { background: #F4F6FA; color: var(--bt, var(--bc)); box-shadow: inset 0 0 0 var(--bw) #D9DFEA; }
@@ -384,3 +386,24 @@
 .milanbridge-lesson-template .mlt-note--warn .mlt-note__badge { color: #fff; }
 .milanbridge-lesson-template[data-mlt-theme="dark"] .mlt-note--warn .mlt-note__badge { color: #1B1405; }
 @media (prefers-color-scheme: dark) { .milanbridge-lesson-template:not([data-mlt-theme]) .mlt-note--warn .mlt-note__badge { color: #1B1405; } }
+
+
+/* =========================================================================
+   v2.1 (30. 11. 2026): úpravy hlášek a karet v textu
+   ========================================================================= */
+/* Hlášky a karty v textu: výchozí = světlé neutrální podbarvení, barevný symbol (stejně na světlé i tmavé stránce) */
+.milanbridge-lesson-template .mlt-bid--plain:is(.mlt-bid--s,.mlt-bid--h,.mlt-bid--d,.mlt-bid--c,.mlt-bid--n):not(.mlt-bid--off) { background: #F4F6FA; color: var(--bt, var(--bc)); box-shadow: inset 0 0 0 var(--bw) #D9DFEA; }
+.milanbridge-lesson-template[data-mlt-card="light"] .mlt-cardbox,
+.milanbridge-lesson-template:not([data-mlt-card]) .mlt-cardbox { background: #F6F7FA; color: var(--bc); box-shadow: inset 0 0 0 var(--bw) #AEB6C6; }
+.milanbridge-lesson-template[data-mlt-card="light"] .mlt-cardbox .mlt-s,
+.milanbridge-lesson-template:not([data-mlt-card]) .mlt-cardbox .mlt-s { color: var(--bc); }
+/* tmavé karty: plná barva symbolu, bílý text; na tmavé stránce bílý okraj */
+.milanbridge-lesson-template[data-mlt-card="dark"] .mlt-cardbox { background: var(--bc); color: #fff; box-shadow: none; }
+.milanbridge-lesson-template[data-mlt-card="dark"][data-mlt-theme="dark"] .mlt-cardbox { box-shadow: inset 0 0 0 var(--bw) #FFFFFF; }
+.milanbridge-lesson-template[data-mlt-card="dark"] .mlt-cardbox .mlt-s { color: #fff; }
+/* PASS v textu: stejně velký rámeček jako ostatní hlášky, menší písmo (rozměry se přepočítají na původní velikost) */
+.milanbridge-lesson-template .mlt-bid--plain.mlt-bid--pass { --k: .62; font-size: calc(var(--k) * 1em); width: calc(2.1em / var(--k)); height: calc(1.6em / var(--k)); border-radius: calc(.35em / var(--k)); margin-block: calc(.06em / var(--k)); letter-spacing: .01em; top: calc(var(--mlt-inline-lift) * -1 / var(--k)); }
+/* Alert: větší písmeno A */
+.milanbridge-lesson-template .mlt-alert > i { font-size: .82em; font-weight: 700; }
+/* Hlášky s Alertem a bez něj: spodní hrana stejně; místo pro Alert je nahoře i dole (symetricky), takže střed řádku zůstává stejný */
+.milanbridge-lesson-template .mlt-bid--plain:has(> .mlt-alert) { margin-block: .3em; }

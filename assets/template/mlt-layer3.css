@@ -262,3 +262,23 @@ body{margin:0;font-family:"mlt-text","Open Sans",Arial,sans-serif;background:#ff
 .dl-au th.is-me .au-vs{box-shadow:none}
 .mlt-deal[data-frame=edge][data-n="4"] .dl-h{padding:.5em .8em}
 .mlt-deal[data-n="4"] .dl-h .mlt-hand,.mlt-deal[data-n="4"] .dl-h .mlt-hand *{white-space:nowrap}
+
+
+/* ===== v1.1 (30. 11. 2026) ===== */
+/* Horizontal cards (variant 3): full width of the container, sizes S / M / L (setting data-mlt-h3 on the root).
+   M = whole width of the container (on a phone the full width), capped on wide screens. S = 75 % of M. L = larger cards, the suits wrap to more rows. */
+.milanbridge-lesson-template[data-mlt-h3=m] .mlt-hand[data-v="3"] .hs{font-size:min(1.6rem,calc(100cqw/22));flex-wrap:nowrap;justify-content:center}
+.milanbridge-lesson-template[data-mlt-h3=s] .mlt-hand[data-v="3"] .hs{font-size:min(1.2rem,calc(100cqw/22*.75));flex-wrap:nowrap;justify-content:center}
+.milanbridge-lesson-template[data-mlt-h3=l] .mlt-hand[data-v="3"] .hs{font-size:min(2.2rem,calc(100cqw/14));flex-wrap:wrap;justify-content:center;row-gap:.25em}
+/* Four-hand diagram: title + buttons top left, auction below the diagram, bid explanations right of it (or below the auction on a narrow screen) */
+.mlt-deal[data-layout=compass]{grid-template-columns:var(--sw,8em) auto var(--sw,8em);grid-template-rows:auto auto auto auto auto;grid-template-areas:"i a r" "w c e" "t s x" "u u u" "v v v"}
+.mlt-deal[data-layout=compass][data-au-lay=side][data-ex=show]{grid-template-columns:var(--sw,8em) auto var(--sw,8em) auto;grid-template-areas:"i a r m" "w c e m" "t s x m" "u u u m" "v v v m"}
+.mlt-deal[data-layout=compass] .dl-head{grid-area:i;align-self:start;justify-self:start;display:flex;flex-direction:column;align-items:flex-start;gap:.1em}
+.mlt-deal[data-layout=compass] .dl-head .dl-tb{padding:.3em 0 0;justify-content:flex-start;align-self:flex-start;justify-self:auto}
+.mlt-deal[data-layout=compass] .dl-auw{grid-area:u;justify-self:center;align-self:start;margin-top:.9em}
+.dl-exw{display:none}.mlt-deal[data-ex=show] .dl-exw{display:block}.mlt-deal[data-au=hide] .dl-exw{display:none}
+.mlt-deal[data-layout=compass] .dl-exw{grid-area:v;justify-self:center;margin-top:.5em}
+.mlt-deal[data-layout=compass][data-au-lay=side] .dl-exw{grid-area:m;align-self:center;justify-self:start;margin:0 0 0 .8em}
+/* One hand: no example label; title above the auction; everything centred */
+.mlt-one{justify-content:center}
+.one-title{text-align:center;font-size:.95em;line-height:1.4;color:var(--mlt-ink-soft)}.one-title b{color:var(--mlt-ink);font-size:1.1em}
