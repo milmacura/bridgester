@@ -58,7 +58,7 @@ function renderDeal(el){
  var idH='<div class="dl-id"><b>'+T.board+' '+(bd||'')+'</b>'+'<span>'+vt2+'</span></div>';
  var hasA=!!aTxt,au=el.getAttribute('data-au')||'show',fsm=el.hasAttribute('data-fs');
  var tb='<div class="dl-tb">'+(n===4?'<button type="button" class="dl-btn dl-btn--au" aria-pressed="'+(hasA&&au==='show')+'"'+(hasA?'':' disabled')+' aria-label="'+(hasA?(au==='show'?T.hideAu:T.showAu):T.noAuA)+'" title="'+(hasA?(au==='show'?T.hideAu:T.showAu):T.noAuT)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>':'')+(n===4?exBtn(hasN&&hasA&&au==='show',exs):'')+(fsm?'':'<button type="button" class="dl-btn dl-btn--fs" aria-label="'+T.fsLabel+'" title="'+T.fsTitle+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5M10.5 8v5M8 10.5h5"/></svg></button>')+'</div>';
- if(n===4)extra='<div class="dl-head">'+idH+tb+'</div><div class="dl-tk"></div>'+auction(aTxt,dealer,null,vul,notes,'',true);else extra+=tb;
+ if(n===4)extra='<div class="dl-head">'+idH+tb+'</div><div class="dl-tk"></div><div class="dl-aurow">'+auction(aTxt,dealer,null,vul,notes,'',true)+'</div>';else extra+=tb;
  el.setAttribute('data-n',n);if(n===2){var hl=hands.split('</div></div>').filter(Boolean).map(function(x){return x+'</div></div>'});el.innerHTML=hl[0]+info+hl[1]+tb}else el.innerHTML=info+hands+extra}
 function exBtn(on,exs){return '<button type="button" class="dl-btn dl-btn--ex" aria-pressed="'+(exs==="show")+'"'+(on?'':' disabled')+' aria-label="'+(exs==='show'?T.hideEx:T.showEx)+'" title="'+(on?(exs==='show'?T.hideEx:T.showEx):T.noEx)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></svg></button>'}
 var GL={s:'\u2660\uFE0E',h:'\u2665\uFE0E',d:'\u2666\uFE0E',c:'\u2663\uFE0E'};
@@ -83,7 +83,7 @@ function layDeal(el){
    if(eq){el.removeAttribute('data-eq');el.style.removeProperty('--hwv');el.style.removeProperty('--hhv');var hw=0,hh=0;['N','E','S','W'].forEach(function(s){var h=el.querySelector('.dl-h--'+s);if(h){var r=h.getBoundingClientRect();hw=Math.max(hw,r.width/fs);hh=Math.max(hh,r.height/fs)}});el.style.setProperty('--hwv',hw.toFixed(3)+'em');el.style.setProperty('--hhv',hh.toFixed(3)+'em');el.setAttribute('data-eq','1');sw=Math.max(hw,q('.dl-head'));cw=Math.max(q('.dl-info'),hw)}
    else{sw=Math.max(q('.dl-h--W'),q('.dl-h--E'),q('.dl-head'));cw=Math.max(q('.dl-info'),q('.dl-h--N'),q('.dl-h--S'))}
    var K0=2*sw+cw,ew=exOn?q('.dl-exw'):0,au0=q('.dl-auw'),side=el.getAttribute('data-au-lay')==='side';
-   return {sw:sw,K:(side&&exOn)?K0+ew+.8:Math.max(K0,au0,ew)}}
+   return {sw:sw,K:Math.max(K0,(side&&exOn)?au0+ew+.8:Math.max(au0,ew))}}
   el.setAttribute('data-au-lay','side');var mm=meas();
   if(exOn){var okS=fsm?aw>=560:mm.K*base*.78<=aw;if(!okS){el.setAttribute('data-au-lay','below');mm=meas()}}
   var sw=mm.sw,K=mm.K;f=Math.min(fsm?220:base,aw/K);

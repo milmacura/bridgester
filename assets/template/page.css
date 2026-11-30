@@ -24,3 +24,15 @@ section[id]{scroll-margin-top:84px}
 .tp-foot{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--mlt-line);color:var(--mlt-ink-soft);font-size:.85rem}
 .pg-main h1.mlt-h1{margin-top:.6rem}
 .tp-h-sample{margin:.2rem 0 .8rem}
+
+/* language switch: flag + two-letter code */
+.pg-nav .pg-langs{display:inline-flex;gap:.3rem}
+.pg-nav .pg-lang{display:inline-flex;align-items:center;gap:.4em;padding:.25em .6em}
+.pg-nav .pg-lang svg{width:1.35em;height:.9em;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25);flex:none}
+.pg-nav .pg-lang[aria-current=true]{background:var(--mlt-accent-soft);border-color:var(--mlt-accent);color:var(--mlt-accent);pointer-events:none}
+/* five hand variants: one under another, centred */
+.tp-col{display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+.tp-col .hv{width:100%;margin:0}
+.tp-col .hv .mlt-hand{width:100%;margin:0}
+.tp-col .hv .mlt-hand__lab{text-align:center;margin-bottom:.5em}
+.tp-col .hv .mlt-hand:not([data-v="3"])>:not(.mlt-hand__lab){width:fit-content;margin-inline:auto}

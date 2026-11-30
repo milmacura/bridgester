@@ -1,5 +1,12 @@
 # Changelog šablony lekcí (mlt)
 
+## 30. 11. 2026 – vrstvy 1–2 v2.2, vrstva 3 v1.2
+- Přepínač jazyka: vlajka a dvoupísmenná zkratka CS / EN, aktuální jazyk je zvýrazněný.
+- Tabulky: šířka sloupců podle textu, tabulka se nikdy nenatahuje na celou šířku, je responzivní a na střed.
+- Vodorovné karty (vzhled 3): vždy v jednom řádku (i velikost L). Na stránce šablony je všech pět vzhledů pod sebou na středu.
+- Diagram čtyř rukou: popis hlášek je vedle licitace, horní hrany jsou zarovnané, hlášky leží pod sebou; na úzké obrazovce je popis pod licitací.
+- Hlavička licitace je neutrální: místo bez zóny má zelené písmeno, místo v zóně bílé písmeno v červeném rámečku.
+
 ## 30. 11. 2026 – vrstvy 1–2 v2.1, vrstva 3 v1.1
 - Hlášky a karty v textu: výchozí světlé neutrální podbarvení; volitelně tónované (karty i tmavé). Barva karet a barva hlášek se nastavují nezávisle.
 - PASS v textu má stejně velký rámeček jako ostatní hlášky, menší písmo.

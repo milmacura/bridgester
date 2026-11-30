@@ -1,4 +1,4 @@
-/* milanbridge-lesson-template – layer 3 (bridge diagrams) v1.0 – add after layer 1 and 2 */
+/* milanbridge-lesson-template – layer 3 (bridge diagrams) v1.2 – add after layer 1 and 2 */
 /* H3 note */
 .hs{display:flex;flex-wrap:wrap;align-items:center;gap:.2em .55em}
 .hs-g{display:inline-flex;gap:.06em;align-items:center}
@@ -282,3 +282,19 @@ body{margin:0;font-family:"mlt-text","Open Sans",Arial,sans-serif;background:#ff
 /* One hand: no example label; title above the auction; everything centred */
 .mlt-one{justify-content:center}
 .one-title{text-align:center;font-size:.95em;line-height:1.4;color:var(--mlt-ink-soft)}.one-title b{color:var(--mlt-ink);font-size:1.1em}
+
+/* ===== v1.2 (30. 11. 2026) ===== */
+/* Horizontal cards: always one row per suit, never wrapped. L is only larger where there is room. */
+.milanbridge-lesson-template[data-mlt-h3=l] .mlt-hand[data-v="3"] .hs{font-size:min(2.2rem,calc(100cqw/22));flex-wrap:nowrap;justify-content:center;row-gap:0}
+.milanbridge-lesson-template .mlt-hand[data-v="3"] .hs{flex-wrap:nowrap}
+/* Four-hand diagram: auction below the diagram, bid explanations beside it (top edges aligned), below it on a narrow screen */
+.mlt-deal[data-layout=compass],.mlt-deal[data-layout=compass][data-au-lay=side][data-ex=show]{grid-template-columns:var(--sw,8em) auto var(--sw,8em);grid-template-rows:auto auto auto auto;grid-template-areas:"i a r" "w c e" "t s x" "u u u"}
+.mlt-deal[data-layout=compass] .dl-aurow{grid-area:u;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:.6em;margin-top:.9em}
+.mlt-deal[data-layout=compass][data-au-lay=side] .dl-aurow{flex-direction:row;align-items:flex-start;gap:.8em}
+.mlt-deal[data-layout=compass] .dl-aurow .dl-auw,.mlt-deal[data-layout=compass] .dl-aurow .dl-exw{grid-area:auto;margin:0;flex:none;align-self:flex-start;justify-self:auto}
+/* Auction header: neutral; seat letter green when not vulnerable, white on red when vulnerable */
+.dl-au .mlt-table thead th{background:var(--mlt-surface-2);color:var(--kgf);font-weight:700}
+.dl-au .mlt-table thead th:has(.au-vs){color:var(--mlt-ink)}
+.dl-au .mlt-table thead th .au-vs{color:#fff}
+[data-mlt-vul=hide] .dl-au .mlt-table thead th{color:var(--mlt-ink)}
+[data-mlt-vul=hide] .dl-au .mlt-table thead th .au-vs{color:inherit}

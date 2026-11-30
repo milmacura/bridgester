@@ -407,3 +407,7 @@
 .milanbridge-lesson-template .mlt-alert > i { font-size: .82em; font-weight: 700; }
 /* Hlášky s Alertem a bez něj: spodní hrana stejně; místo pro Alert je nahoře i dole (symetricky), takže střed řádku zůstává stejný */
 .milanbridge-lesson-template .mlt-bid--plain:has(> .mlt-alert) { margin-block: .3em; }
+
+/* v2.2: tables size their columns to the text, never stretch to the full width, centre when narrower than the screen */
+.milanbridge-lesson-template .mlt-table-wrap{overflow-x:auto;text-align:center}
+.milanbridge-lesson-template .mlt-table{width:auto;max-width:100%;margin-inline:auto;text-align:left}
